@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Pacarku Tersayang ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="flower-rain-container"></div>
+
+    <div class="container">
+        <header>
+            <h1 id="greeting">Happy Girlfriend Day, [Nama Pacarmu]!</h1>
+            <p class="subtitle">Sebuah hadiah kecil untukmu...</p>
+        </header>
+
+        <section class="love-letter">
+            <h2>Surat Cinta Untukmu</h2>
+            <div class="letter-content">
+                <p>Pacarku tersayang,</p>
+                <p>Di hari yang spesial ini, aku ingin mengucapkan betapa beruntungnya aku memilikimu. Setiap hari bersamamu adalah anugerah. Kamu membawa kebahagiaan, tawa, dan cinta yang tak terhingga dalam hidupku. Terima kasih untuk semua kenangan indah yang sudah kita ciptakan, dan untuk semua yang akan datang.</p>
+                <p>Aku mencintaimu lebih dari kata-kata bisa ungkapkan. Happy Girlfriend Day!</p>
+                <p class="signature">Dengan sepenuh hati,</p>
+                <p class="signature">[Nama Kamu]</p>
+            </div>
+        </section>
+
+        <section class="music-player">
+            <h2>Lagu Kita</h2>
+            <audio controls loop>
+                <source src="your-romantic-song.mp3" type="audio/mpeg">
+                Maaf, browser Anda tidak mendukung elemen audio.
+            </audio>
+            <p class="note">Putar lagu kesukaan kita ya!</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Dibuat dengan Cinta ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Bagian Konfigurasi ---
+        const girlfriendName = "Dara Ilma Naafiaa"; // Ganti dengan nama pacarmu! Contoh: "Diana"
+        const yourName = "Tersayang"; // Ganti dengan namamu! Contoh: "Fajar"
+        const romanticSongPath = "Stars_Nadin.mp3"; // Ganti dengan path ke file lagu kamu. Contoh: "lagu_kita.mp3"
+
+        // --- JavaScript untuk Personalisasi dan Efek ---
+
+        // Mengganti nama pacar di header (sudah diubah di HTML langsung, jadi ini hanya memastikan konsistensi)
+        document.getElementById('greeting').innerHTML = `Happy Girlfriend Day, ${girlfriendName}!`;
+
+        // Mengganti nama pengirim di surat
+        document.querySelector('.love-letter .signature:last-child').innerHTML = yourName;
+
+        // Mengganti sumber lagu
+        document.querySelector('.music-player audio source').src = romanticSongPath;
+
+        // Auto-play musik (mungkin tidak berfungsi di semua browser karena kebijakan auto-play.
+        // Pengguna mungkin perlu mengklik play secara manual.)
+        // document.querySelector('.music-player audio').play();
+
+        // --- JavaScript untuk Animasi Bunga Gugur ---
+        const flowerContainer = document.querySelector('.flower-rain-container');
+
+        document.addEventListener('click', function(event) {
+            // Kita ingin memicu bunga saat klik, kecuali jika mengklik kontrol audio atau tombol (jika ada)
+            // Ini untuk menghindari bunga muncul terus saat mencoba play/pause lagu atau elemen interaktif lainnya
+            if (event.target.closest('audio') || event.target.closest('button') || event.target.closest('a')) {
+                return; // Jangan jalankan jika klik di audio player, tombol, atau link
+            }
+
+            const numberOfFlowers = 20; // Jumlah bunga yang akan muncul setiap kali diklik
+
+            for (let i = 0; i < numberOfFlowers; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('flower-petal');
+
+                // Posisi awal bunga (secara acak di sekitar lokasi klik)
+                // Sedikit menyebar di X dan Y agar tidak terlalu menumpuk di satu titik
+                const startX = event.clientX + (Math.random() - 0.5) * 100;
+                const startY = event.clientY + (Math.random() - 0.5) * 100;
+
+                petal.style.left = `${startX}px`;
+                petal.style.top = `${startY}px`;
+
+                // Ukuran acak untuk variasi visual
+                const size = Math.random() * 10 + 10; // Antara 10px dan 20px
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+
+                // Warna acak dari beberapa pilihan warna pink/putih
+                const colors = ['#ffc0cb', '#ffe4e1', '#f0f8ff', '#f5f5dc']; // Pink, MistyRose, AliceBlue, Beige
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                petal.style.backgroundColor = randomColor;
+
+                // Durasi animasi acak agar lebih natural
+                const animationDuration = Math.random() * 3 + 4; // Antara 4-7 detik
+                const animationDelay = Math.random() * 0.5; // Penundaan acak untuk setiap bunga
+
+                // Menerapkan animasi fadeIn (saat muncul) dan fall (saat jatuh)
+                petal.style.animation = `fadeIn 0.5s ease-out forwards, fall ${animationDuration}s linear forwards ${animationDelay}s`;
+                // 'forwards' penting agar elemen tetap di posisi akhir animasi (transparan/di luar layar)
+
+                flowerContainer.appendChild(petal);
+
+                // Hapus bunga setelah animasi selesai untuk menjaga performa halaman
+                petal.addEventListener('animationend', () => {
+                    petal.remove();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

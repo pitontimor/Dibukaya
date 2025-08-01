@@ -1,0 +1,160 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #ffebee; /* Warna latar belakang lembut */
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px 40px;
+    max-width: 800px;
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    position: relative; /* Penting untuk z-index di bawah bunga */
+    z-index: 1; /* Pastikan konten utama di bawah bunga */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5em;
+    color: #e91e63; /* Merah muda romantis */
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #666;
+    margin-top: -10px;
+}
+
+section {
+    margin-bottom: 50px;
+    padding: 20px;
+    background-color: #fce4ec; /* Latar belakang bagian lebih terang */
+    border-radius: 10px;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.05);
+}
+
+section h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    color: #d81b60;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Bagian .photo-gallery dihapus karena tidak lagi digunakan */
+
+.love-letter .letter-content {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    line-height: 1.8;
+    white-space: pre-wrap; /* Mempertahankan spasi dan baris baru */
+}
+
+.love-letter p {
+    margin-bottom: 15px;
+}
+
+.love-letter .signature {
+    text-align: right;
+    font-weight: 600;
+    margin-top: 25px;
+    color: #e91e63;
+}
+
+.music-player {
+    text-align: center;
+}
+
+.music-player audio {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 15px;
+}
+
+.music-player .note {
+    font-style: italic;
+    color: #777;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+    header h1 {
+        font-size: 2.5em;
+    }
+
+    section h2 {
+        font-size: 2em;
+    }
+}
+
+/* --- Styling untuk Animasi Bunga Gugur --- */
+.flower-rain-container {
+    position: fixed; /* Menjadikan kontainer tetap di posisi layar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Penting: agar klik di bawahnya tetap berfungsi */
+    overflow: hidden; /* Memastikan bunga tidak keluar dari area yang terlihat */
+    z-index: 9999; /* Pastikan bunga berada di atas semua elemen lain */
+}
+
+.flower-petal {
+    position: absolute; /* Setiap kelopak bunga akan diposisikan secara absolut */
+    border-radius: 50%; /* Membuat bentuk kelopak bulat */
+    width: 15px; /* Ukuran default kelopak */
+    height: 15px;
+    opacity: 0; /* Mulai dengan tidak terlihat */
+    transform: rotate(0deg); /* Rotasi awal */
+    animation-timing-function: linear; /* Animasi bergerak mulus */
+}
+
+/* Keyframes untuk Animasi Gugur */
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg); /* Jatuh ke bawah layar dan berputar 2x */
+        opacity: 0; /* Menghilang di akhir perjalanan */
+    }
+}
+
+/* Keyframes untuk Animasi Memudar Masuk (saat bunga muncul) */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
